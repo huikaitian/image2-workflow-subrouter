@@ -265,8 +265,9 @@
       <div class="section">
         <div class="section-title">中转站</div>
         <div class="field">
-          <label for="baseUrl">Base URL</label>
-          <input id="baseUrl" value="https://subrouter.ai" placeholder="https://subrouter.ai">
+          <label for="baseUrl">网关地址</label>
+          <input id="baseUrl" value="https://subrouter.ai" placeholder="https://subrouter.ai 或 https://subrouter.ai/v1">
+          <div class="sub">建议填写 `https://subrouter.ai`。如果你把 `/v1` 当网页地址直接打开，出现 `404` 通常是正常现象，因为那是 API 根路径，不是页面首页。</div>
         </div>
         <div class="field">
           <label for="apiKey">API Key</label>
@@ -276,7 +277,7 @@
           <button class="secondary" id="toggleKey" type="button">显示</button>
           <button class="secondary" id="saveConfig" type="button">保存页面配置</button>
         </div>
-        <div class="sub" id="gatewayStatus">当前页面不会把 API Key 写进浏览器缓存。推荐把密钥放进本机 `.env.local`。</div>
+        <div class="sub" id="gatewayStatus">当前页面不会把 API Key 写进浏览器缓存。推荐把密钥放进本机 `.env.local`。网关地址既可以填 `https://subrouter.ai`，也可以填 `https://subrouter.ai/v1`。</div>
       </div>
 
       <div class="section">
@@ -523,11 +524,11 @@
           ? "留空即可使用本机默认密钥；也可临时覆盖"
           : "sk-...";
         $("gatewayStatus").textContent = data.has_api_key
-          ? "当前页面不会保存 API Key。本机已配置默认密钥，留空也能直接生成；如需临时切换，可在这里覆盖。"
-          : "当前页面不会保存 API Key。推荐在本机 `.env.local` 里设置 SUBROUTER_API_KEY，或者临时粘贴到这里。";
+          ? "当前页面不会保存 API Key。本机已配置默认密钥，留空也能直接生成；如需临时切换，可在这里覆盖。网关地址支持填写 https://subrouter.ai 或 https://subrouter.ai/v1。"
+          : "当前页面不会保存 API Key。推荐在本机 `.env.local` 里设置 SUBROUTER_API_KEY，或者临时粘贴到这里。网关地址支持填写 https://subrouter.ai 或 https://subrouter.ai/v1。";
         $("modelHint").textContent = data.has_api_key
-          ? "文生图走 generations；图生图走 edits。当前本机默认接到你的 SubRouter 配置，4K 继续由 size 控制。"
-          : "文生图走 generations；图生图走 edits。建议先配置本机 SubRouter 密钥，再检测可用模型。";
+          ? "文生图走 generations；图生图走 edits。当前本机默认接到你的 SubRouter 配置，4K 继续由 size 控制；/v1 看起来不像网页是正常现象。"
+          : "文生图走 generations；图生图走 edits。建议先配置本机 SubRouter 密钥，再检测可用模型；/v1 不是给浏览器打开的普通页面。";
         updateSizeHint();
       } catch (err) {
         log(`读取本机默认配置失败：${err.message}`);
